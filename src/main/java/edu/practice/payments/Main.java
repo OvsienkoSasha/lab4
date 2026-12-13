@@ -1,5 +1,6 @@
 package edu.practice.payments;
 
+import edu.practice.payments.method.BankTransferPayment;
 import edu.practice.payments.method.CardPayment;
 import edu.practice.payments.method.CryptoPayment;
 import edu.practice.payments.method.PayPalPayment;
@@ -13,6 +14,7 @@ public class Main {
         run("PayPal + SMS", new PaymentService(new PayPalPayment(), new SmsNotifier()));
         run("Криптовалюта + Email", new PaymentService(new CryptoPayment(), new EmailNotifier()));
         run("Картка + SMS", new PaymentService(new CardPayment(), new SmsNotifier()));
+        run("Банківський переказ + SMS", new PaymentService(new BankTransferPayment(), new SmsNotifier()));
     }
 
     private static void run(String title, PaymentService service) {
